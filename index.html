@@ -10,99 +10,83 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cff'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0b1020; --bg2:#0e1428; --card:#131b33; --card2:#0f1730;
-  --line:rgba(255,255,255,.09); --txt:#e9edf9; --dim:#9aa6c4;
+  --bg:#0a0f1e; --bg2:#0e1428; --card:#151d36; --card2:#101830;
+  --line:rgba(255,255,255,.09); --txt:#e9edf9; --dim:#93a0bf;
   --accent:#7c5cff; --ok:#37d399; --bad:#ff6b6b; --warn:#ffb545;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;height:100%}
 body{
   background:radial-gradient(1200px 600px at 80% -10%,#1b2350 0%,transparent 60%),var(--bg);
-  color:var(--txt);
-  font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",Tahoma,Arial,sans-serif;
-  min-height:100vh;
-  padding-bottom:calc(150px + env(safe-area-inset-bottom));
+  color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  display:flex;flex-direction:column;height:100vh;height:100dvh;
 }
-header{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;gap:10px;
-  padding:12px 14px calc(12px);
-  background:rgba(11,16,32,.86);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7c5cff,#39d0ff);
-  display:grid;place-items:center;font-weight:800;color:#0b1020;font-size:18px;flex:0 0 auto}
-h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
+header{flex:0 0 auto;background:rgba(10,15,30,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hrow{display:flex;align-items:center;gap:10px;padding:10px 12px 6px}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#7c5cff,#39d0ff);display:grid;place-items:center;font-weight:800;color:#0b1020;font-size:18px;flex:0 0 auto}
+h1{font-size:15.5px;margin:0;font-weight:700}
 .sub{font-size:11px;color:var(--dim);margin-top:2px}
 .grow{flex:1}
-.iconbtn{
-  background:var(--card);border:1px solid var(--line);color:var(--txt);
-  border-radius:10px;padding:8px 11px;font-size:13px;font-family:inherit;cursor:pointer
-}
-.iconbtn:active{transform:scale(.97)}
-main{padding:14px;display:grid;gap:12px;grid-template-columns:1fr;max-width:1000px;margin:0 auto}
-@media(min-width:780px){main{grid-template-columns:1fr 1fr}}
-.card{
-  background:linear-gradient(180deg,var(--card),var(--card2));
-  border:1px solid var(--line);border-radius:16px;overflow:hidden;
-  display:flex;flex-direction:column;min-height:110px
-}
-.chead{display:flex;align-items:center;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line)}
-.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:#7c5cff}
-.mname{font-size:13.5px;font-weight:700}
-.by{font-size:10.5px;color:var(--dim)}
-.st{margin-inline-start:auto;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
-.st.work{color:var(--warn);border-color:rgba(255,181,69,.35);background:rgba(255,181,69,.08)}
-.st.ok{color:var(--ok);border-color:rgba(55,211,153,.35);background:rgba(55,211,153,.08)}
-.st.bad{color:var(--bad);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.08)}
-.body{padding:12px;font-size:14.5px;line-height:1.85;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;flex:1}
-.body.empty{color:var(--dim);font-size:13px}
-.body.err{color:#ffb3b3;font-size:13px;direction:ltr;text-align:left;white-space:pre-wrap}
-.cfoot{display:flex;gap:8px;align-items:center;padding:0 12px 11px}
-.ms{font-size:12.5px;font-weight:700;color:#cfe0ff;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
-.card.fastest{box-shadow:0 0 0 1px rgba(55,211,153,.55),0 0 22px rgba(55,211,153,.14)}
-.badge{font-size:10px;font-weight:700;color:#0b1020;background:linear-gradient(135deg,#37d399,#7ef0c0);border-radius:999px;padding:2px 7px}
-.cfoot .iconbtn{padding:5px 10px;font-size:11.5px;border-radius:8px}
-.hidden{display:none !important}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 10px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.modes{display:flex;gap:6px;padding:2px 12px 8px}
+.mode{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+.mode.active{background:linear-gradient(135deg,#7c5cff,#5b8cff);color:#fff;border-color:transparent}
+#best{flex:1 1 auto;overflow-y:auto;padding:12px;display:none;flex-direction:column;gap:10px}
+#best.on{display:flex}
+.verdict{background:linear-gradient(135deg,rgba(55,211,153,.14),rgba(124,92,255,.12));border:1px solid rgba(55,211,153,.35);border-radius:14px;padding:12px;font-size:13px;line-height:1.8}
+.verdict b{color:#7ef0c0}
+.bcard{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.bcard.win{border-color:rgba(55,211,153,.6);box-shadow:0 0 0 1px rgba(55,211,153,.35),0 0 18px rgba(55,211,153,.12)}
+.bhead{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#c3cfec;margin-bottom:6px}
+.score{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:#0b1020;background:linear-gradient(135deg,#37d399,#7ef0c0);border-radius:999px;padding:2px 8px}
+.score.low{background:rgba(255,255,255,.14);color:#dbe3f7}
+.badge-best{font-size:10px;font-weight:800;color:#0b1020;background:linear-gradient(135deg,#ffd166,#ffb545);border-radius:999px;padding:2px 7px}
+.bbody{font-size:14px;line-height:1.75;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.breason{font-size:11.5px;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.bms{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.members{display:flex;gap:6px;overflow-x:auto;padding:0 12px 9px;scrollbar-width:none}
+.members::-webkit-scrollbar{display:none}
+.mchip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:#cdd7ee;white-space:nowrap}
+.mdot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 
-/* composer */
-.composer{
-  position:fixed;inset-inline:0;bottom:0;z-index:30;
-  background:linear-gradient(180deg,rgba(11,16,32,0),rgba(11,16,32,.96) 28%);
-  padding:10px 12px calc(12px + env(safe-area-inset-bottom));
-}
-.inner{max-width:1000px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
-textarea{
-  flex:1;resize:none;min-height:52px;max-height:140px;
-  background:var(--card);color:var(--txt);border:1px solid var(--line);
-  border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;line-height:1.5
-}
+#chat{flex:1 1 auto;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.day{align-self:center;font-size:10.5px;color:var(--dim);background:rgba(255,255,255,.05);border-radius:999px;padding:3px 10px;margin:4px 0}
+.msg{display:flex;max-width:100%}
+.msg.me{align-self:flex-start;justify-content:flex-start}
+.msg.ai{align-self:flex-end;justify-content:flex-end}
+.bubble{max-width:88%;border-radius:16px;padding:9px 12px 6px;border:1px solid var(--line);background:var(--card2);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.me .bubble{background:linear-gradient(135deg,#4b34c9,#3557d6);border-color:rgba(255,255,255,.12);border-bottom-right-radius:6px}
+.ai .bubble{border-bottom-left-radius:6px}
+.who{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#b9c6e6;margin-bottom:3px}
+.body{font-size:14.5px;line-height:1.75;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.me .body{color:#fff}
+.meta{font-size:10px;color:var(--dim);margin-top:4px;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.me .meta{color:rgba(255,255,255,.75);justify-content:flex-start}
+.ai .meta{justify-content:flex-end}
+.ms{font-weight:700;color:#cfe0ff;background:rgba(255,255,255,.07);border-radius:999px;padding:1px 7px}
+.ai.err .bubble{border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.07)}
+.ai.err .body{color:#ffb3b3;font-size:12.5px;direction:ltr;text-align:left}
+.dots:after{content:"…";animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.empty{color:var(--dim);text-align:center;font-size:13px;line-height:1.9;padding:26px 18px}
+
+.composer{flex:0 0 auto;background:linear-gradient(180deg,rgba(10,15,30,0),rgba(10,15,30,.97) 26%);padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 11px;font-size:11.5px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.inner{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;min-height:50px;max-height:130px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;line-height:1.5}
 textarea:focus{outline:none;border-color:rgba(124,92,255,.6)}
-#send{
-  background:linear-gradient(135deg,#7c5cff,#5b8cff);color:#fff;border:0;border-radius:14px;
-  padding:0 18px;height:52px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;flex:0 0 auto
-}
+#send{background:linear-gradient(135deg,#7c5cff,#5b8cff);color:#fff;border:0;border-radius:14px;padding:0 18px;height:50px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;flex:0 0 auto}
 #send:disabled{opacity:.55}
-.chips{max-width:1000px;margin:0 auto 8px;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.chip{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);
-  border-radius:999px;padding:6px 11px;font-size:11.5px;white-space:nowrap;cursor:pointer;font-family:inherit}
-.note{max-width:1000px;margin:0 auto 8px;font-size:11.5px;color:var(--dim)}
 
-/* settings sheet */
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(4,7,16,.72);display:flex;align-items:flex-end;justify-content:center}
-.panel{
-  width:100%;max-width:620px;max-height:88vh;overflow:auto;
-  background:var(--bg2);border:1px solid var(--line);border-radius:20px 20px 0 0;
-  padding:18px 16px calc(20px + env(safe-area-inset-bottom))
-}
+.panel{width:100%;max-width:620px;max-height:88vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
 .panel h2{margin:0 0 4px;font-size:17px}
-.panel p{margin:0 0 14px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.panel p{margin:0 0 12px;font-size:12.5px;color:var(--dim);line-height:1.7}
 label{display:block;font-size:12.5px;color:var(--dim);margin:12px 0 6px}
-input[type=password],input[type=text]{
-  width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);
-  border-radius:12px;padding:12px;font-size:14px;font-family:inherit;direction:ltr;text-align:left
-}
-.row{display:flex;gap:8px;margin-top:16px}
+input[type=password]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font-size:14px;font-family:inherit;direction:ltr;text-align:left}
+.row{display:flex;gap:8px;margin-top:14px}
 .btn{flex:1;border-radius:12px;padding:13px;font-size:14px;font-weight:700;font-family:inherit;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
 .btn.primary{background:linear-gradient(135deg,#7c5cff,#5b8cff);border:0;color:#fff}
 .models{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -111,23 +95,30 @@ input[type=password],input[type=text]{
 .mrow input{width:18px;height:18px;accent-color:#7c5cff;flex:0 0 auto}
 .mrow .n{flex:1}
 .mrow .b{font-size:10.5px;color:var(--dim)}
-.tag{font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
-a{color:#8fa8ff}
+.hidden{display:none !important}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">M</div>
-  <div>
-    <h1>وكلاء Max</h1>
-    <div class="sub" id="hdr">رسالة واحدة… كل الموديلات ترد</div>
+  <div class="hrow">
+    <div class="logo">M</div>
+    <div>
+      <h1>وكلاء Max</h1>
+      <div class="sub" id="hdr">رسالة واحدة… كل الأعضاء يردوا</div>
+    </div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="openSettings">⚙︎ الأعضاء</button>
   </div>
-  <div class="grow"></div>
-  <button class="iconbtn" id="openSettings">⚙︎ الإعدادات</button>
+  <div class="modes">
+    <button class="mode active" id="modeChat">جروب المحادثة</button>
+    <button class="mode" id="modeBest">أفضل إجابة</button>
+  </div>
+  <div class="members" id="members"></div>
 </header>
 
-<main id="cards"></main>
+<div id="chat"></div>
+<div id="best"></div>
 
 <div class="composer">
   <div class="chips" id="chips">
@@ -136,25 +127,27 @@ a{color:#8fa8ff}
     <button class="chip" data-t="اشرح لي الذكاء الاصطناعي ببساطة في 5 سطور">اشرح ببساطة</button>
     <button class="chip" data-t="اكتب كود بايثون يقرأ ملف CSV ويطبع عدد الصفوف">كود</button>
   </div>
-  <div class="note" id="note"></div>
   <div class="inner">
-    <textarea id="q" rows="1" placeholder="اكتب سؤالك هنا… (كل الموديلات هترد في نفس الوقت)"></textarea>
+    <textarea id="q" rows="1" placeholder="اكتب رسالتك للجروب…"></textarea>
     <button id="send">إرسال</button>
   </div>
 </div>
 
 <div class="sheet hidden" id="sheet">
   <div class="panel">
-    <h2>الإعدادات</h2>
+    <h2>الأعضاء والإعدادات</h2>
     <p id="storeNote">المفتاح بيتحفظ في متصفحك بس ومش بيتبعت لأي حد غير OpenRouter.</p>
 
     <label for="orKey">مفتاح OpenRouter</label>
     <input id="orKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-...">
 
-    <label for="gemKey">مفتاح Gemini (اختياري)</label>
-    <input id="gemKey" type="password" autocomplete="off" spellcheck="false" placeholder="اختياري — لو عندك مفتاح Google AI Studio">
+    <label for="gemKey">مفتاح Gemini من Google AI Studio (اختياري)</label>
+    <input id="gemKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza...">
 
-    <label>الموديلات اللي ترد</label>
+    <label for="qwenKey">مفتاح Qwen من Alibaba DashScope (اختياري)</label>
+    <input id="qwenKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+
+    <label>أعضاء الجروب (الموديلات اللي ترد)</label>
     <div class="models" id="models"></div>
 
     <div class="row">
@@ -162,8 +155,13 @@ a{color:#8fa8ff}
       <button class="btn" id="closeSettings">إغلاق</button>
     </div>
     <div class="row">
-      <button class="btn" id="clearAll">امسح المفتاح من المتصفح</button>
+      <button class="btn" id="testConn">اختبار الاتصال</button>
+      <button class="btn" id="clearChat">امسح المحادثة</button>
     </div>
+    <div class="row">
+      <button class="btn" id="clearKey">امسح المفتاح</button>
+    </div>
+    <div id="testOut" style="font-size:12.5px;color:var(--dim);margin-top:10px;line-height:1.8"></div>
   </div>
 </div>
 
@@ -174,205 +172,172 @@ a{color:#8fa8ff}
   var MODELS = [
     {id:"nvidia/nemotron-3.5-lightning:free",                     name:"Nemotron Lightning", by:"NVIDIA",          on:true},
     {id:"google/gemma-4-31b-it:free",                             name:"Gemma 4 31B",        by:"Google",          on:true},
-    {id:"recursive/flint-v1.1:free",                              name:"Flint 1.1",          by:"Recursive",       on:true},
     {id:"nvidia/nemotron-3.5-super-vl:free",                      name:"Nemotron Super VL",  by:"NVIDIA",          on:true},
     {id:"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",     name:"Nemotron Nano Omni", by:"NVIDIA",          on:true},
     {id:"liquid/lfm-3-1.7b:free",                                 name:"LFM3 1.7B",          by:"Liquid AI",       on:true},
-    {id:"openrouter/free",                                        name:"Free Router",        by:"OpenRouter",      on:true},
+    {id:"recursive/flint-v1.1:free",                              name:"Flint 1.1",          by:"Recursive",       on:false},
+    {id:"openrouter/free",                                        name:"Free Router",        by:"OpenRouter",      on:false},
     {id:"z-ai/glm-5.3:free",                                      name:"GLM 5.3",            by:"Z.ai",            on:false},
     {id:"google/gemma-4-26b-a4b-it:free",                         name:"Gemma 4 26B",        by:"Google",          on:false},
     {id:"prime-intellect/intellect-4:free",                       name:"Intellect 4",        by:"Prime Intellect", on:false},
     {id:"particle-ai/particle-1:free",                            name:"Particle-1",         by:"Particle AI",     on:false}
   ];
   var GEM_MODEL = "gemini-2.5-flash";
+  var K_OR="maxagents.orKey", K_GEM="maxagents.gemKey", K_QWEN="maxagents.qwenKey", K_MODELS="maxagents.enabled", K_HIST="maxagents.history";
 
-  var K_OR = "maxagents.orKey", K_GEM = "maxagents.gemKey", K_MODELS = "maxagents.enabled";
-
-  var $ = function(s){ return document.querySelector(s); };
-  var cardsEl = $("#cards"), qEl = $("#q"), sendBtn = $("#send"),
-      sheetEl = $("#sheet"), noteEl = $("#note"), hdrEl = $("#hdr");
-
-  var running = false;
-  var enabled = {};
-
-  // على نطاق مشترك زي github.io نستخدم sessionStorage (بيتمسح مع إغلاق التاب)
-  // عشان أي صفحة تانية على نفس النطاق متقدرش تقرأ المفتاح. على نطاق مستقل بنحفظ عادي.
+  // نطاق مشترك (github.io) → جلسة فقط، نطاق مستقل → تخزين دائم
   var SHARED_ORIGIN = /(^|\.)github\.io$/i.test(location.hostname);
   var STORE = null;
   try { STORE = SHARED_ORIGIN ? sessionStorage : localStorage; } catch(e){ STORE = null; }
   function sget(k){ try { return (STORE && STORE.getItem(k)) || ""; } catch(e){ return ""; } }
   function sset(k,v){ try { if(STORE) STORE.setItem(k,v); } catch(e){} }
   function sdel(k){ try { if(STORE) STORE.removeItem(k); } catch(e){} }
-  function fmt(sec){ return (sec < 10 ? sec.toFixed(1) : String(Math.round(sec))) + " ث"; }
 
-  function loadEnabled(){
-    var raw = null;
-    try { raw = JSON.parse(sget(K_MODELS) || "null"); } catch(e){}
-    enabled = {};
-    MODELS.forEach(function(m){
-      enabled[m.id] = (raw && typeof raw[m.id] === "boolean") ? raw[m.id] : m.on;
-    });
-  }
-  function saveEnabled(){
-    try { sset(K_MODELS, JSON.stringify(enabled)); } catch(e){}
-  }
-  function getKey(k){ return sget(k); }
+  var $ = function(s){ return document.querySelector(s); };
+  var chatEl=$("#chat"), qEl=$("#q"), sendBtn=$("#send"), sheetEl=$("#sheet"), hdrEl=$("#hdr"), membersEl=$("#members"), bestEl=$("#best");
+  var running=false, enabled={}, history=[], mode="chat";
 
   function hueOf(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%360; } return h; }
+  function dotFor(name){ return "hsl("+hueOf(name)+",85%,65%)"; }
+  function fmtSec(sec){ return (sec<10?sec.toFixed(1):String(Math.round(sec)))+" ث"; }
+  function clock(ts){ var d=new Date(ts); var h=d.getHours(), m=d.getMinutes(); return (h<10?"0":"")+h+":"+(m<10?"0":"")+m; }
 
-  function makeCard(name, by){
-    var card = document.createElement("article");
-    card.className = "card";
-    var head = document.createElement("div");
-    head.className = "chead";
-    var dot = document.createElement("span");
-    dot.className = "dot";
-    dot.style.background = "hsl(" + hueOf(name) + ",85%,65%)";
-    var nm = document.createElement("div");
-    nm.innerHTML = '<div class="mname"></div><div class="by"></div>';
-    nm.querySelector(".mname").textContent = name;
-    nm.querySelector(".by").textContent = by || "";
-    var st = document.createElement("span");
-    st.className = "st work";
-    st.textContent = "بيفكر…";
-    head.appendChild(dot); head.appendChild(nm); head.appendChild(st);
+  function loadEnabled(){
+    var raw=null; try{ raw=JSON.parse(sget(K_MODELS)||"null"); }catch(e){}
+    enabled={};
+    MODELS.forEach(function(m){ enabled[m.id]=(raw && typeof raw[m.id]==="boolean")?raw[m.id]:m.on; });
+  }
+  function saveEnabled(){ sset(K_MODELS, JSON.stringify(enabled)); }
+  function getKey(k){ return sget(k); }
+  function members(){ return MODELS.filter(function(m){ return enabled[m.id]; }); }
+  function extraProviders(){
+    var out=[];
+    if(getKey(K_GEM) && enabled.__gemini!==false) out.push({id:"__gemini",name:"Gemini Flash",by:"Google"});
+    if(getKey(K_QWEN) && enabled.__qwen!==false) out.push({id:"__qwen",name:"Qwen Plus",by:"Alibaba"});
+    return out;
+  }
+  function membersAll(){ return members().concat(extraProviders()); }
 
-    var body = document.createElement("div");
-    body.className = "body empty";
-    body.textContent = "…";
+  function loadHistory(){ try{ history=JSON.parse(sget(K_HIST)||"[]"); }catch(e){ history=[]; } if(!Array.isArray(history)) history=[]; }
+  function saveHistory(){ try{ if(history.length>300) history=history.slice(-300); sset(K_HIST, JSON.stringify(history)); }catch(e){} }
 
-    var foot = document.createElement("div");
-    foot.className = "cfoot hidden";
-    var ms = document.createElement("span");
-    ms.className = "ms";
-    var copy = document.createElement("button");
-    copy.className = "iconbtn";
-    copy.textContent = "نسخ";
-    copy.onclick = function(){
-      var t = body.textContent || "";
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(t).then(function(){ copy.textContent = "تم النسخ ✓"; setTimeout(function(){ copy.textContent="نسخ"; },1400); });
-      }
-    };
-    foot.appendChild(ms); foot.appendChild(copy);
+  function renderMembers(){
+    membersEl.innerHTML="";
+    members().forEach(function(m){
+      var c=document.createElement("span"); c.className="mchip";
+      var d=document.createElement("span"); d.className="mdot"; d.style.background=dotFor(m.name);
+      var t=document.createElement("span"); t.textContent=m.name;
+      c.appendChild(d); c.appendChild(t); membersEl.appendChild(c);
+    });
+    var add=document.createElement("span"); add.className="mchip"; add.textContent="＋ عضو";
+    add.style.cursor="pointer"; add.onclick=openSettings; membersEl.appendChild(add);
+    hdrEl.textContent = getKey(K_OR) ? (members().length+" أعضاء في الجروب") : "افتح الإعدادات والصق مفتاحك";
+  }
 
-    card.appendChild(head); card.appendChild(body); card.appendChild(foot);
-    cardsEl.appendChild(card);
+  function bubbleEl(msg){
+    var wrap=document.createElement("div");
+    wrap.className="msg "+(msg.role==="user"?"me":"ai");
+    var b=document.createElement("div"); b.className="bubble";
+    if(msg.role==="ai"){
+      var who=document.createElement("div"); who.className="who";
+      var d=document.createElement("span"); d.className="mdot"; d.style.background=dotFor(msg.name||"");
+      var nm=document.createElement("span"); nm.textContent=msg.name||"";
+      who.appendChild(d); who.appendChild(nm); b.appendChild(who);
+    }
+    var body=document.createElement("div"); body.className="body"; body.textContent=msg.text||"";
+    b.appendChild(body);
+    var meta=document.createElement("div"); meta.className="meta";
+    var t=document.createElement("span"); t.textContent=clock(msg.ts||Date.now());
+    meta.appendChild(t);
+    if(msg.role==="ai"){
+      var ms=document.createElement("span"); ms.className="ms";
+      ms.textContent = msg.state==="work" ? "…" : (msg.ms!=null?fmtSec(msg.ms):"");
+      meta.appendChild(ms);
+    }
+    b.appendChild(meta);
+    wrap.appendChild(b);
+    return {wrap:wrap, body:body, meta:meta, ms:meta.querySelector(".ms")};
+  }
 
-    var started = performance.now();
-    var tick = setInterval(function(){
-      ms.textContent = fmt((performance.now()-started)/1000);
-    }, 100);
+  function appendMsg(msg){
+    if(!chatEl.querySelector(".msg")){ chatEl.innerHTML=""; }
+    var el=bubbleEl(msg);
+    chatEl.appendChild(el.wrap);
+    chatEl.scrollTop=chatEl.scrollHeight;
+    return el;
+  }
 
-    return {
-      card: card, body: body, st: st, foot: foot, ms: ms,
-      setWorking: function(){ st.className="st work"; st.textContent="بيفكر…"; },
-      reset: function(){ body.className="body empty"; body.textContent="…"; },
-      done: function(){
-        clearInterval(tick);
-        var s = (performance.now()-started)/1000;
-        ms.textContent = fmt(s);
-        card.dataset.ms = String(s);
-        st.className = "st ok"; st.textContent = "خلص";
-        foot.classList.remove("hidden");
-      },
-      fail: function(msg){
-        clearInterval(tick);
-        var s = (performance.now()-started)/1000;
-        ms.textContent = fmt(s);
-        card.dataset.ms = String(s);
-        st.className = "st bad"; st.textContent = "فشل";
-        body.className = "body err";
-        body.textContent = msg;
-        foot.classList.remove("hidden");
-      },
-      setText: function(t){
-        if(body.classList.contains("empty")){ body.classList.remove("empty"); body.textContent = ""; }
-        body.textContent = t;
-      },
-      append: function(t){
-        if(body.classList.contains("empty")){ body.classList.remove("empty"); body.textContent = ""; }
-        body.textContent += t;
-      }
-    };
+  function renderAll(){
+    chatEl.innerHTML="";
+    if(!history.length){
+      var e=document.createElement("div"); e.className="empty";
+      e.innerHTML="جروب فيه "+(members().length)+" موديل.<br>اكتب رسالة واحدة… وكلهم يردوا هنا.";
+      chatEl.appendChild(e); return;
+    }
+    history.forEach(function(m){ appendMsg(m); });
+    chatEl.scrollTop=chatEl.scrollHeight;
   }
 
   function shortErr(status, text){
-    var msg = text || "";
-    try { var j = JSON.parse(text); if(j && j.error && j.error.message) msg = j.error.message; } catch(e){}
-    msg = String(msg).replace(/\s+/g," ").slice(0,220);
-    return "HTTP " + status + " — " + msg;
-  }
-
-  function askOpenRouter(model, prompt, ui){
-    var tries = 0;
-    function go(){
-      tries++;
-      return orOnce(model, prompt, ui).catch(function(e){
-        var m = String((e && e.message) || e);
-        if(tries < 3 && /HTTP (429|5\d\d)/.test(m)){
-          ui.setWorking(); ui.reset();
-          return new Promise(function(r){ setTimeout(r, 1500 * tries); }).then(go);
-        }
-        throw e;
-      });
+    var msg=text||"";
+    try{ var j=JSON.parse(text); if(j&&j.error&&j.error.message) msg=j.error.message; }catch(e){}
+    msg=String(msg).replace(/\s+/g," ").slice(0,180);
+    if(status===401||status===403) return "المفتاح غلط أو مرفوض (" + status + ") — افتح الإعدادات والصق مفتاح جديد";
+    if(status===402) return "الموديل ده محتاج رصيد (402) — شيله من الأعضاء";
+    if(status===429 && /free-models-per-day|free_tier_daily/i.test(msg)){
+      return "خلص الحد المجاني اليومي (٥٠ طلب في اليوم لكل حساب OpenRouter). بيرجع تلقائيًا بعد منتصف الليل UTC — أو ضيف ١٠$ رصيد في OpenRouter فيبقى ١٠٠٠ طلب يوميًا. كل رسالة بتستهلك طلب لكل موديل، فقلّل الأعضاء لو عايز تكفّي اليوم.";
     }
-    return go();
+    if(status===429) return "المزوّد مشغول دلوقتي (429) — جرّب تاني بعد شوية";
+    if(status===404) return "الموديل ده مش متاح (404) — شيله من الأعضاء";
+    return "HTTP "+status+" — "+msg;
   }
 
-  function orOnce(model, prompt, ui){
-    var key = getKey(K_OR);
-    if(!key){ throw new Error("مفيش مفتاح OpenRouter — افتح الإعدادات والصقه"); }
-    var ctrl = new AbortController();
-    var to = setTimeout(function(){ ctrl.abort(); }, 90000);
-    var headers = {
-      "Authorization": "Bearer " + key,
-      "Content-Type": "application/json",
-      "HTTP-Referer": location.origin,
-      "X-Title": "Max Agents"
-    };
-    return fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: headers,
-      signal: ctrl.signal,
-      body: JSON.stringify({
-        model: model,
-        stream: true,
-        max_tokens: 1400,
-        messages: [{ role: "user", content: prompt }]
-      })
+  function netErr(e){
+    var m=String((e&&e.message)||e||"");
+    if(e && e.name==="AbortError") return "خلص الوقت (90 ثانية) والموديل ما ردّش";
+    if(/Failed to fetch|NetworkError|Load failed|network|fetch/i.test(m)){
+      return "مش قادر أوصل لـ OpenRouter من الشبكة دي. اتأكد من النت، أو جرّب VPN، أو جرّب من الإعدادات «اختبار الاتصال»";
+    }
+    if(/مفيش مفتاح/.test(m)) return "مفيش مفتاح — افتح الإعدادات والصقه";
+    return m;
+  }
+
+  function openaiStream(url, model, prompt, onDelta, extraHeaders){
+    var ctrl=new AbortController(); var to=setTimeout(function(){ ctrl.abort(); },90000);
+    var headers={"Content-Type":"application/json","HTTP-Referer":location.origin,"X-Title":"Max Agents"};
+    if(extraHeaders) for(var k in extraHeaders) headers[k]=extraHeaders[k];
+    return fetch(url,{
+      method:"POST",
+      headers:headers,
+      signal:ctrl.signal,
+      body:JSON.stringify({model:model,stream:true,max_tokens:1400,messages:[{role:"user",content:prompt}]})
     }).then(function(res){
-      if(!res.ok){
-        return res.text().then(function(t){ throw new Error(shortErr(res.status, t)); });
-      }
-      if(!res.body || !res.body.getReader){
+      if(!res.ok) return res.text().then(function(t){ throw new Error(shortErr(res.status,t)); });
+      if(!res.body||!res.body.getReader){
         return res.json().then(function(j){
-          var txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
-          ui.setText(txt);
+          var txt=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"";
+          onDelta(txt);
         });
       }
-      var reader = res.body.getReader();
-      var dec = new TextDecoder("utf-8");
-      var buf = "", full = "", got = false;
+      var reader=res.body.getReader(), dec=new TextDecoder("utf-8"), buf="";
       function pump(){
         return reader.read().then(function(r){
-          if(r.done){ clearTimeout(to); if(!got){ ui.setText("(رد فاضي)"); } ui.done(); return; }
-          buf += dec.decode(r.value, {stream:true});
-          var parts = buf.split("\n");
-          buf = parts.pop();
+          if(r.done){ clearTimeout(to); return; }
+          buf+=dec.decode(r.value,{stream:true});
+          var parts=buf.split("\n"); buf=parts.pop();
           for(var i=0;i<parts.length;i++){
-            var line = parts[i].trim();
-            if(!line || line.indexOf("data:") !== 0) continue;
-            var payload = line.slice(5).trim();
-            if(payload === "[DONE]"){ continue; }
-            try {
-              var j = JSON.parse(payload);
-              if(j.error){ throw new Error(j.error.message || "خطأ من المزود"); }
-              var ch = j.choices && j.choices[0];
-              var d = ch && ch.delta && ch.delta.content;
-              if(d){ full += d; got = true; ui.setText(full); }
-            } catch(e){
-              if(e && e.message && e.message !== "خطأ من المزود" && String(e.message).length > 3 && !/JSON|Unexpected/i.test(e.message)){ throw e; }
+            var line=parts[i].trim();
+            if(!line||line.indexOf("data:")!==0) continue;
+            var payload=line.slice(5).trim();
+            if(payload==="[DONE]") continue;
+            try{
+              var j=JSON.parse(payload);
+              if(j.error) throw new Error(j.error.message||"خطأ من المزود");
+              var ch=j.choices&&j.choices[0];
+              var d=ch&&ch.delta&&ch.delta.content;
+              if(d) onDelta(d);
+            }catch(e){
+              if(e&&e.message&&!/JSON|Unexpected/i.test(e.message)&&String(e.message).indexOf("خطأ")!==0) throw e;
             }
           }
           return pump();
@@ -381,161 +346,315 @@ a{color:#8fa8ff}
       return pump().catch(function(e){ clearTimeout(to); throw e; });
     }).catch(function(e){
       clearTimeout(to);
-      if(e && e.name === "AbortError") throw new Error("خلص الوقت (90 ثانية) والموديل ما ردّش");
+      if(e&&e.name==="AbortError") throw new Error("خلص الوقت (90 ثانية) والموديل ما ردّش");
       throw e;
     });
   }
 
-  function askGemini(prompt, ui){
-    var key = getKey(K_GEM);
-    if(!key){ throw new Error("مفيش مفتاح Gemini"); }
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + GEM_MODEL + ":generateContent?key=" + encodeURIComponent(key);
-    return fetch(url, {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    }).then(function(res){
-      if(!res.ok){ return res.text().then(function(t){ throw new Error(shortErr(res.status, t)); }); }
-      return res.json().then(function(j){
-        var cand = (j.candidates && j.candidates[0]) || null;
-        var txt = "";
-        if(cand && cand.content && cand.content.parts){
-          txt = cand.content.parts.map(function(p){ return p.text || ""; }).join("");
+  function orOnce(model, prompt, onDelta){
+    var key=getKey(K_OR);
+    if(!key) throw new Error("مفيش مفتاح OpenRouter — افتح الإعدادات والصقه");
+    return openaiStream("https://openrouter.ai/api/v1/chat/completions", model, prompt, onDelta, {"Authorization":"Bearer "+key});
+  }
+
+  function qwenOnce(model, prompt, onDelta){
+    var key=getKey(K_QWEN);
+    if(!key) throw new Error("مفيش مفتاح Qwen — افتح الإعدادات والصقه");
+    return openaiStream("https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions", model, prompt, onDelta, {"Authorization":"Bearer "+key});
+  }
+
+  function askOpenRouter(model, prompt, onDelta){
+    var tries=0;
+    function go(){
+      tries++;
+      return orOnce(model,prompt,onDelta).catch(function(e){
+        var m=String((e&&e.message)||e);
+        var transient = /HTTP (429|5\d\d)/.test(m) || /Failed to fetch|NetworkError|Load failed/i.test(m);
+        if(tries<3 && transient){
+          return new Promise(function(r){ setTimeout(r,1200*tries); }).then(go);
         }
-        ui.setText(txt || "(رد فاضي)");
+        throw e;
+      });
+    }
+    return go();
+  }
+
+  function askGemini(prompt, onDelta){
+    var key=getKey(K_GEM);
+    if(!key) throw new Error("مفيش مفتاح Gemini");
+    var url="https://generativelanguage.googleapis.com/v1beta/models/"+GEM_MODEL+":generateContent?key="+encodeURIComponent(key);
+    return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})})
+      .then(function(res){
+        if(!res.ok) return res.text().then(function(t){ throw new Error(shortErr(res.status,t)); });
+        return res.json().then(function(j){
+          var cand=(j.candidates&&j.candidates[0])||null, txt="";
+          if(cand&&cand.content&&cand.content.parts) txt=cand.content.parts.map(function(p){return p.text||"";}).join("");
+          onDelta(txt||"(رد فاضي)");
+        });
+      });
+  }
+
+  function setMode(m){
+    mode=m;
+    $("#modeChat").classList.toggle("active", m==="chat");
+    $("#modeBest").classList.toggle("active", m==="best");
+    chatEl.style.display = (m==="chat") ? "flex" : "none";
+    bestEl.classList.toggle("on", m==="best");
+    qEl.placeholder = (m==="chat") ? "اكتب رسالتك للجروب…" : "اكتب سؤالك… وهنجمع أحسن إجابة";
+  }
+
+  var JUDGES=["z-ai/glm-5.3:free","prime-intellect/intellect-4:free","particle-ai/particle-1:free","nvidia/nemotron-3.5-super-vl:free"];
+
+  function callJudge(prompt){
+    var i=0;
+    function next(){
+      if(i>=JUDGES.length) return Promise.reject(new Error("كل موديلات التحكيم فشلت"));
+      var m=JUDGES[i++], acc="";
+      return orOnce(m,prompt,function(d){ acc+=d; }).then(function(){ if(!acc.trim()) throw new Error("حكم فاضي"); return acc; }).catch(function(){ return next(); });
+    }
+    return next();
+  }
+
+  function parseJudge(txt){
+    var m=txt.match(/\{[\s\S]*\}/);
+    if(!m) return null;
+    var raw=m[0];
+    try{ return JSON.parse(raw); }catch(e){}
+    try{ return JSON.parse(raw.replace(/,\s*([}\]])/g,"$1")); }catch(e){}
+    return null;
+  }
+
+  function sendBest(text){
+    var orKey=getKey(K_OR);
+    if(!orKey){ openSettings(); return; }
+    if(running) return;
+    running=true; sendBtn.disabled=true;
+    qEl.value=""; qEl.style.height="auto";
+    bestEl.innerHTML="";
+
+    var qb=document.createElement("div"); qb.className="verdict";
+    var qb1=document.createElement("b"); qb1.textContent="السؤال: ";
+    qb.appendChild(qb1); qb.appendChild(document.createTextNode(text));
+    bestEl.appendChild(qb);
+
+    var list=membersAll().slice(0,5);
+    if(!list.length){ qb.appendChild(document.createTextNode(" — مفيش أعضاء مفعّلين.")); running=false; sendBtn.disabled=false; return; }
+
+    var results=[];
+    var jobs=list.map(function(m,i){
+      var card=document.createElement("div"); card.className="bcard";
+      var head=document.createElement("div"); head.className="bhead";
+      var d=document.createElement("span"); d.className="mdot"; d.style.background=dotFor(m.name);
+      var nm=document.createElement("span"); nm.textContent=m.name;
+      var sc=document.createElement("span"); sc.className="score low"; sc.textContent="…";
+      head.appendChild(d); head.appendChild(nm); head.appendChild(sc);
+      var body=document.createElement("div"); body.className="bbody"; body.textContent="…";
+      var reason=document.createElement("div"); reason.className="breason"; reason.style.display="none";
+      var ms=document.createElement("div"); ms.className="bms";
+      card.appendChild(head); card.appendChild(body); card.appendChild(reason); card.appendChild(ms);
+      bestEl.appendChild(card);
+
+      var t0=performance.now(), txt="";
+      return new Promise(function(r){ setTimeout(r,i*200); })
+        .then(function(){
+          var sink=function(d2){ txt+=d2; body.textContent=txt; bestEl.scrollTop=bestEl.scrollHeight; };
+          if(m.id==="__gemini") return askGemini(text,sink);
+          if(m.id==="__qwen") return qwenOnce("qwen-plus",text,sink);
+          return askOpenRouter(m.id,text,sink);
+        })
+        .then(function(){
+          var s=(performance.now()-t0)/1000;
+          body.textContent = txt || "(رد فاضي)";
+          ms.textContent = "⏱ " + fmtSec(s);
+          results.push({name:m.name,text:txt,ms:s,ok:true,card:card,score:sc,reason:reason});
+        })
+        .catch(function(e){
+          var s=(performance.now()-t0)/1000;
+          body.textContent = netErr(e);
+          card.style.opacity=".6";
+          ms.textContent = "فشل · " + fmtSec(s);
+          results.push({name:m.name,text:"",ms:s,ok:false,card:card,score:sc,reason:reason});
+        });
+    });
+
+    Promise.allSettled(jobs).then(function(){
+      var good=results.filter(function(r){ return r.ok && r.text && r.text.trim(); });
+      if(!good.length){
+        qb.textContent="كل الموديلات فشلت — مفيش حاجة أقيّمها. جرّب تاني أو شوف «اختبار الاتصال» في الإعدادات.";
+        running=false; sendBtn.disabled=false; return;
+      }
+      var NL = String.fromCharCode(10);
+      var prompt = "أنت حكم محايد. قيّم إجابات عدة موديلات على سؤال المستخدم." + NL + NL
+        + "السؤال:" + NL + text + NL + NL + "الإجابات:" + NL;
+      good.forEach(function(r,i){ prompt += NL + "[" + (i+1) + "] الموديل: " + r.name + NL + r.text + NL; });
+      prompt += NL + "أعطني JSON فقط بدون أي كلام إضافي بالشكل التالي:" + NL
+        + '{"scores":[{"n":1,"score":0,"reason":"سبب مختصر"}],"best":1,"summary":"سطرين: أي إجابة الأفضل وليه، وأهم فرق بينهم"}' + NL
+        + "قواعد: score رقم من 0 إلى 10 (10 الأفضل)، لازم تقيّم كل الإجابات من 1 إلى " + good.length + "، best رقم الإجابة الأفضل، والسبب أقل من 15 كلمة، والملخص أقل من 40 كلمة.";
+
+      var sumEl=document.createElement("div"); sumEl.className="verdict";
+      sumEl.textContent="⏳ بجمع الإجابات وبحكّم…";
+      bestEl.insertBefore(sumEl, bestEl.children[1] || null);
+
+      callJudge(prompt).then(function(out){
+        var j=parseJudge(out);
+        if(!j || !j.scores){ sumEl.textContent="الحكم رجّع رد غير مفهوم. الإجابات فوق زي ما هي."; return; }
+        var byN={};
+        j.scores.forEach(function(sc){
+          var n=parseInt(sc.n,10); if(!n||n<1||n>good.length) return;
+          var r=good[n-1]; byN[n]=sc;
+          var v=parseInt(sc.score,10); if(isNaN(v)) v=0;
+          r.score.textContent=v+"/10";
+          r.score.className="score"+(v>=7?"":" low");
+          if(sc.reason){ r.reason.style.display="block"; r.reason.textContent="الحكم: "+sc.reason; }
+        });
+        var bestN=parseInt(j.best,10);
+        if(bestN>=1 && bestN<=good.length){
+          var win=good[bestN-1];
+          win.card.classList.add("win");
+          var badge=document.createElement("span"); badge.className="badge-best"; badge.textContent="الأفضل";
+          win.card.querySelector(".bhead").insertBefore(badge, win.card.querySelector(".score"));
+          var txt=document.createElement("span");
+          txt.innerHTML="<b>أفضل إجابة: "+win.name+"</b> — "+(j.summary||"");
+          sumEl.innerHTML=""; sumEl.appendChild(txt);
+        } else {
+          sumEl.textContent = j.summary || "الحكم خلص من غير ترتيب واضح.";
+        }
+      }).catch(function(e){
+        sumEl.textContent="التحكيم فشل ("+netErr(e)+"). الإجابات فوق زي ما هي.";
+      }).then(function(){
+        running=false; sendBtn.disabled=false;
       });
     });
   }
 
-  function sortCards(){
-    var arr = Array.prototype.slice.call(cardsEl.children);
-    arr.sort(function(a,b){ return (parseFloat(a.dataset.ms)||1e9) - (parseFloat(b.dataset.ms)||1e9); });
-    cardsEl.innerHTML = "";
-    arr.forEach(function(c){ cardsEl.appendChild(c); });
-    if(arr[0]){
-      arr[0].classList.add("fastest");
-      var head = arr[0].querySelector(".chead");
-      if(head && !head.querySelector(".badge")){
-        var b = document.createElement("span");
-        b.className = "badge";
-        b.textContent = "الأسرع";
-        head.insertBefore(b, head.querySelector(".st"));
-      }
-    }
-  }
-
   function send(){
     if(running) return;
-    var text = (qEl.value || "").trim();
+    var text=(qEl.value||"").trim();
     if(!text){ qEl.focus(); return; }
-    var orKey = getKey(K_OR), gemKey = getKey(K_GEM);
-    if(!orKey && !gemKey){ openSettings(); noteEl.textContent = "لازم تلصق مفتاح OpenRouter الأول."; return; }
+    var orKey=getKey(K_OR), gemKey=getKey(K_GEM);
+    if(!orKey&&!gemKey){ openSettings(); return; }
+    if(mode==="best"){ sendBest(text); return; }
 
-    running = true;
-    sendBtn.disabled = true;
-    noteEl.textContent = "";
-    cardsEl.innerHTML = "";
+    running=true; sendBtn.disabled=true;
+    qEl.value=""; qEl.style.height="auto";
 
-    var list = MODELS.filter(function(m){ return enabled[m.id]; });
-    var jobs = [];
+    var um={role:"user",text:text,ts:Date.now()};
+    history.push(um); appendMsg(um); saveHistory();
 
-    list.forEach(function(m, i){
-      var ui = makeCard(m.name, m.by);
-      jobs.push(
-        new Promise(function(r){ setTimeout(r, i * 200); })
-          .then(function(){ return askOpenRouter(m.id, text, ui); })
-          .then(function(){ ui.done(); })
-          .catch(function(e){ ui.fail(String((e && e.message) || e)); })
-      );
+    var list=membersAll();
+    var jobs=list.map(function(m,i){
+      var msg={role:"ai",model:m.id,name:m.name,text:"",ts:Date.now(),ms:null,state:"work"};
+      history.push(msg);
+      var el=appendMsg(msg);
+      var started=performance.now();
+      var tick=setInterval(function(){
+        if(el.ms) el.ms.textContent=fmtSec((performance.now()-started)/1000);
+      },100);
+      function finish(ok,errText){
+        clearInterval(tick);
+        msg.ms=(performance.now()-started)/1000;
+        msg.state=ok?"ok":"err";
+        el.ms.textContent=fmtSec(msg.ms);
+        if(ok){ el.body.textContent=msg.text||"(رد فاضي)"; }
+        else {
+          msg.text=errText;
+          el.wrap.classList.add("err");
+          el.body.textContent=errText;
+          el.ms.textContent="فشل · "+fmtSec(msg.ms);
+        }
+        saveHistory();
+      }
+      var p=new Promise(function(r){ setTimeout(r,i*200); })
+        .then(function(){
+          var sink=function(d){ msg.text+=d; el.body.textContent=msg.text; chatEl.scrollTop=chatEl.scrollHeight; };
+          if(m.id==="__gemini") return askGemini(text,sink);
+          if(m.id==="__qwen") return qwenOnce("qwen-plus",text,sink);
+          return askOpenRouter(m.id,text,sink);
+        })
+        .then(function(){ finish(true); })
+        .catch(function(e){ finish(false,netErr(e)); });
+      return p;
     });
 
-    if(gemKey){
-      var ui2 = makeCard("Gemini " + GEM_MODEL.replace("gemini-","").replace(/-/g," "), "Google (مباشر)");
-      jobs.push(
-        Promise.resolve().then(function(){ return askGemini(text, ui2); })
-          .then(function(){ ui2.done(); })
-          .catch(function(e){ ui2.fail(String((e && e.message) || e)); })
-      );
-    }
 
     Promise.allSettled(jobs).then(function(){
-      running = false;
-      sendBtn.disabled = false;
-      sortCards();
-      hdrEl.textContent = "خلصت — " + jobs.length + " موديل (الترتيب بالأسرع)";
+      running=false; sendBtn.disabled=false;
+      saveHistory();
     });
   }
 
   function openSettings(){
-    $("#orKey").value = getKey(K_OR);
-    $("#gemKey").value = getKey(K_GEM);
-    var box = $("#models");
-    box.innerHTML = "";
+    $("#orKey").value=getKey(K_OR);
+    $("#gemKey").value=getKey(K_GEM);
+    if($("#qwenKey")) $("#qwenKey").value=getKey(K_QWEN);
+    var box=$("#models"); box.innerHTML="";
+    [{id:"__gemini",name:"Gemini Flash",by:"Google (مباشر)"},{id:"__qwen",name:"Qwen Plus",by:"Alibaba (مباشر)"}].forEach(function(m){
+      var row=document.createElement("label"); row.className="mrow";
+      var cb0=document.createElement("input"); cb0.type="checkbox"; cb0.checked=(enabled[m.id]!==false); cb0.setAttribute("data-id",m.id);
+      var n0=document.createElement("span"); n0.className="n"; n0.textContent=m.name;
+      var b0=document.createElement("span"); b0.className="b"; b0.textContent=m.by+" · محتاج مفتاح";
+      row.appendChild(cb0); row.appendChild(n0); row.appendChild(b0); box.appendChild(row);
+    });
     MODELS.forEach(function(m){
-      var row = document.createElement("label");
-      row.className = "mrow";
-      var cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = !!enabled[m.id];
-      cb.setAttribute("data-id", m.id);
-      var n = document.createElement("span");
-      n.className = "n";
-      n.textContent = m.name;
-      var b = document.createElement("span");
-      b.className = "b";
-      b.textContent = m.by;
-      row.appendChild(cb); row.appendChild(n); row.appendChild(b);
-      box.appendChild(row);
+      var row=document.createElement("label"); row.className="mrow";
+      var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!enabled[m.id]; cb.setAttribute("data-id",m.id);
+      var n=document.createElement("span"); n.className="n"; n.textContent=m.name;
+      var b=document.createElement("span"); b.className="b"; b.textContent=m.by;
+      row.appendChild(cb); row.appendChild(n); row.appendChild(b); box.appendChild(row);
     });
     sheetEl.classList.remove("hidden");
   }
   function closeSettings(){ sheetEl.classList.add("hidden"); }
 
-  $("#openSettings").onclick = openSettings;
-  $("#closeSettings").onclick = closeSettings;
-  sheetEl.addEventListener("click", function(e){ if(e.target === sheetEl) closeSettings(); });
+  $("#openSettings").onclick=openSettings;
+  $("#closeSettings").onclick=closeSettings;
+  sheetEl.addEventListener("click",function(e){ if(e.target===sheetEl) closeSettings(); });
 
-  $("#saveSettings").onclick = function(){
-    try {
-      sset(K_OR, $("#orKey").value.trim());
-      sset(K_GEM, $("#gemKey").value.trim());
-    } catch(e){}
-    var cbs = $("#models").querySelectorAll("input[type=checkbox]");
-    for(var i=0;i<cbs.length;i++){ enabled[cbs[i].getAttribute("data-id")] = cbs[i].checked; }
-    saveEnabled();
-    closeSettings();
-    noteEl.textContent = getKey(K_OR) ? "المفتاح محفوظ ✓" : "";
-    setTimeout(function(){ noteEl.textContent = ""; }, 2500);
+  $("#saveSettings").onclick=function(){
+    sset(K_OR,$("#orKey").value.trim());
+    sset(K_GEM,$("#gemKey").value.trim());
+    sset(K_QWEN,($("#qwenKey")?$("#qwenKey").value.trim():""));
+    var cbs=$("#models").querySelectorAll("input[type=checkbox]");
+    for(var i=0;i<cbs.length;i++) enabled[cbs[i].getAttribute("data-id")]=cbs[i].checked;
+    saveEnabled(); closeSettings(); renderMembers();
+    if(!history.length) renderAll();
   };
-
-  $("#clearAll").onclick = function(){
-    try { sdel(K_OR); sdel(K_GEM); } catch(e){}
-    $("#orKey").value = ""; $("#gemKey").value = "";
-    noteEl.textContent = "اتمسح من المتصفح.";
+  $("#testConn").onclick=function(){
+    var out=$("#testOut"); out.textContent="بجرّب…";
+    var key=getKey(K_OR);
+    if(!key){ out.textContent="❌ مفيش مفتاح محفوظ."; return; }
+    var t0=performance.now();
+    fetch("https://openrouter.ai/api/v1/chat/completions",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":location.origin,"X-Title":"Max Agents"},
+      body:JSON.stringify({model:"liquid/lfm-3-1.7b:free",max_tokens:8,messages:[{role:"user",content:"قل: تم"}]})
+    }).then(function(r){
+      return r.text().then(function(t){
+        var sec=((performance.now()-t0)/1000).toFixed(1);
+        if(r.ok){ out.textContent="✅ الاتصال شغال — رد في "+sec+" ث"; }
+        else { out.textContent="⚠️ وصلنا للسيرفر لكن رجّع خطأ: "+shortErr(r.status,t)+" ("+sec+" ث)"; }
+      });
+    }).catch(function(e){
+      var sec=((performance.now()-t0)/1000).toFixed(1);
+      out.textContent="❌ فشل الاتصال بعد "+sec+" ث: "+netErr(e);
+    });
   };
+  $("#clearChat").onclick=function(){ history=[]; saveHistory(); renderAll(); closeSettings(); };
+  $("#clearKey").onclick=function(){ sdel(K_OR); sdel(K_GEM); $("#orKey").value=""; $("#gemKey").value=""; renderMembers(); };
 
-  sendBtn.onclick = send;
-  qEl.addEventListener("keydown", function(e){
-    if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); send(); }
-  });
-  qEl.addEventListener("input", function(){
-    qEl.style.height = "auto";
-    qEl.style.height = Math.min(qEl.scrollHeight, 140) + "px";
-  });
-  $("#chips").addEventListener("click", function(e){
-    var b = e.target.closest(".chip");
-    if(!b) return;
-    qEl.value = b.getAttribute("data-t");
-    qEl.focus();
+  sendBtn.onclick=send;
+  qEl.addEventListener("keydown",function(e){ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){ e.preventDefault(); send(); } });
+  qEl.addEventListener("input",function(){ qEl.style.height="auto"; qEl.style.height=Math.min(qEl.scrollHeight,130)+"px"; });
+  $("#chips").addEventListener("click",function(e){
+    var b=e.target.closest(".chip"); if(!b) return;
+    qEl.value=b.getAttribute("data-t"); qEl.focus();
   });
 
-  loadEnabled();
-  if(SHARED_ORIGIN){
-    var sn = $("#storeNote");
-    if(sn){ sn.textContent = "المفتاح بيتحفظ لهذه الجلسة بس (بيتمسح لما تقفل التاب) لأن النطاق مشترك — ومش بيتبعت لأي حد غير OpenRouter."; }
-  }
-  if(!getKey(K_OR)){ hdrEl.textContent = "افتح الإعدادات والصق مفتاحك"; }
-  else { hdrEl.textContent = "جاهز — " + MODELS.filter(function(m){ return enabled[m.id]; }).length + " موديل"; }
+  $("#modeChat").onclick=function(){ setMode("chat"); };
+  $("#modeBest").onclick=function(){ setMode("best"); };
+
+  loadEnabled(); loadHistory(); renderMembers(); renderAll(); setMode("chat");
+  if(SHARED_ORIGIN){ var sn=$("#storeNote"); if(sn) sn.textContent="المفتاح والمحادثة بيتحفظوا لهذه الجلسة بس (بيتمسحوا مع قفل التاب) لأن النطاق مشترك."; }
 })();
 </script>
 </body>
